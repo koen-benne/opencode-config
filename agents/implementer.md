@@ -1,7 +1,7 @@
 ---
 description: "Implements focused coding tasks, runs relevant tests, and reports the completed work to the orchestrator."
 mode: "subagent"
-model: "bonzai-openai/gpt-5.6-luna#high"
+model: "bonzai-openai/gpt-6.1-terra#medium"
 permissions:
   - action: "subagent"
     resource: "*"

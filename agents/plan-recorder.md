@@ -1,7 +1,7 @@
 ---
 description: "Formats an already approved plan decision and records it through the local plan-library tools."
 mode: "subagent"
-model: "bonzai-openai/gpt-4.1-mini"
+model: "bonzai-openai/gpt-6-luna#low"
 permissions:
   - action: "*"
     resource: "*"

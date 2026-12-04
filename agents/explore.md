@@ -1,6 +1,6 @@
 ---
 mode: "subagent"
-model: "bonzai-openai/gpt-4.1-mini"
+model: "bonzai-openai/gpt-6-luna#low"
 permissions:
   - action: "*"
     resource: "*"
