@@ -7,6 +7,14 @@
   configuration, and repository docs/scripts. Inspect environment files only
   to determine invocation; do not open `.env` or credential files, including
   sourced ones, or print secret values. Follow exact project commands.
+- Without `.envrc` or local devenv files, do not assume there is no managed
+  environment. Determine the primary Git repository directory name (for linked
+  worktrees, use the common/primary repository, not the worktree directory).
+  Check for an exact, case-sensitive match under
+  `/home/koenbenne/personal/dev-envs/<repo-directory-name>`; read
+  `/home/koenbenne/personal/dev-envs/README.md` and matching environment
+  docs/config only to establish invocation.
+  Do not infer ambiguous matches or run `devenv allow`; ask the human if unsure.
 - In non-interactive agent shells, when `.envrc` exists, prefer
   `direnv exec . <command>` rather than assuming the interactive hook is active.
   If blocked or untrusted, never run `direnv allow` automatically: report it
@@ -29,6 +37,11 @@
 
 # Worktrees
 
+- When a project uses devenv, through local files or
+  `/home/koenbenne/personal/dev-envs/<repo>`, ask the human whether to use a
+  dedicated worktree before any file-changing implementation, including small
+  tasks. Detection is not approval; the human decides every time. Read-only
+  investigation and planning do not require this question.
 - Never create a worktree without explicit human approval. Avoid worktrees for
   small tasks unless requested. An approved plan under `~/.opencode/plan`
   normally merits a dedicated worktree, but still requires explicit approval.
