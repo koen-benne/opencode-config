@@ -3,7 +3,8 @@
   "plugins": [
     "./plugins/bonzai-project-key-switcher",
     "./plugins/bonzai-model-catalog",
-    "./plugins/plan-library"
+    "./plugins/plan-library",
+    "/home/koenbenne/personal/cost-analytics"
   ],
   "permissions": [
     {
@@ -18,6 +19,11 @@
     },
     {
       "action": "plan-library_record",
+      "resource": "*",
+      "effect": "deny"
+    },
+    {
+      "action": "cost-analytics_report",
       "resource": "*",
       "effect": "deny"
     },
