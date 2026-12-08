@@ -14,12 +14,25 @@
   `/home/koenbenne/personal/dev-envs/<repo-directory-name>`; read
   `/home/koenbenne/personal/dev-envs/README.md` and matching environment
   docs/config only to establish invocation.
-  Do not infer ambiguous matches or run `devenv allow`; ask the human if unsure.
+  Run `/home/koenbenne/.config/opencode/bin/devenv-check` for read-only
+  discovery. Both helpers report directory matches only; devenv validates the
+  source. Existing bindings are not verified. Do not infer ambiguous matches.
+  Ask the human if unsure.
+- Never run devenv allow automatically. An agent may run the literal
+  `/home/koenbenne/.config/opencode/bin/devenv-allow` only after explicit human
+  approval for that checkout and invocation. If local and external environments
+  conflict, ask the human to choose; use `--prefer-external` only when the human
+  explicitly approves the external source. The helper does not check or assume
+  existing bindings. devenv bootstrap tasks are project-defined and potentially
+  destructive: obtain explicit human approval for every actual execution.
+  Choose allow-once for permission prompts, not saved approvals. Shell pattern
+  guards are not an exhaustive sandbox; these instructions also apply to
+  equivalent invocations.
 - In non-interactive agent shells, when `.envrc` exists, prefer
   `direnv exec . <command>` rather than assuming the interactive hook is active.
   If blocked or untrusted, never run `direnv allow` automatically: report it
   and ask the human because it executes trusted repository code and changes
-  direnv's trust state.
+  direnv's trust state. Run `direnv allow` only with explicit human approval.
 - If a flake or devenv environment exists, use it when its invocation is clear.
   If it remains unclear after inspection, ask; do not try multiple package
   managers or invent wrappers.

@@ -1,0 +1,44 @@
+#!/usr/bin/env python3
+"""Bind a discovered external devenv source to the current checkout."""
+
+import importlib.machinery
+import importlib.util
+from pathlib import Path
+import os
+import subprocess
+import sys
+
+sys.dont_write_bytecode = True
+loader = importlib.machinery.SourceFileLoader('devenv_check', str(Path(__file__).with_name('devenv-check')))
+spec = importlib.util.spec_from_loader(loader.name, loader)
+check = importlib.util.module_from_spec(spec)
+loader.exec_module(check)
+
+LOCAL_MARKERS = ('.envrc', 'devenv.nix', 'devenv.yaml', 'flake.nix')
+
+
+def main():
+    args = sys.argv[1:]
+    if args not in ([], ['--prefer-external']):
+        print('Usage: devenv-allow [--prefer-external]', file=sys.stderr)
+        return 2
+    try:
+        source = check.external_source()
+        root = Path(check.git('rev-parse', '--path-format=absolute', '--show-toplevel'))
+        if not source.is_dir():
+            raise ValueError('no external source directory; select an environment manually')
+        if any(os.path.lexists(root / name) for name in LOCAL_MARKERS) and not args:
+            raise ValueError('local markers conflict; ask the human to choose, then use --prefer-external only if approved')
+        print(f'Checkout: {str(root)!r}\nExternal source: {str(source)!r}')
+        print('Existing devenv binding: unknown (not checked).')
+        os.chdir(root)
+        # Flush the report before replacing this process.
+        sys.stdout.flush()
+        os.execvp('devenv', ['devenv', '--from', f'path:{source}', 'allow'])
+    except (subprocess.CalledProcessError, ValueError, OSError) as error:
+        print(f'devenv-allow: {error}', file=sys.stderr)
+        return 2
+
+
+if __name__ == '__main__':
+    sys.exit(main())
